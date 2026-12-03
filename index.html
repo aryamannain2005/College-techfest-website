@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College TechFest Website — Project Plan</title>
+<meta name="description" content="Team project to plan and build the official website for the college tech fest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d1a;
+    --surface: #141830;
+    --surface-2: #1c2243;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8eaf6;
+    --muted: #9aa3c7;
+    --accent: #7c5cff;
+    --accent-2: #ff5fa2;
+    --accent-3: #34d8c3;
+    --amber: #ffb547;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --grad: linear-gradient(135deg, #7c5cff 0%, #ff5fa2 55%, #ffb547 100%);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f5f6fc;
+      --surface: #ffffff;
+      --surface-2: #eef0fa;
+      --border: rgba(20,24,60,0.08);
+      --text: #1a1d3a;
+      --muted: #5d6490;
+      --shadow: 0 10px 30px rgba(20,24,60,0.08);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f6fc;
+    --surface: #ffffff;
+    --surface-2: #eef0fa;
+    --border: rgba(20,24,60,0.08);
+    --text: #1a1d3a;
+    --muted: #5d6490;
+    --shadow: 0 10px 30px rgba(20,24,60,0.08);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0d1a;
+    --surface: #141830;
+    --surface-2: #1c2243;
+    --border: rgba(255,255,255,0.08);
+    --text: #e8eaf6;
+    --muted: #9aa3c7;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Space Grotesk", "Inter", sans-serif; line-height: 1.2; }
+  a { color: var(--accent-3); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre, .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+  code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; }
+  .section-head { margin-bottom: 36px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent-3); margin-bottom: 8px;
+  }
+  .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+  .section-head p { color: var(--muted); margin-top: 8px; max-width: 640px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: 0.9rem; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+  .theme-btn {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    width: 40px; height: 40px; border-radius: 12px; cursor: pointer; font-size: 1.05rem; flex-shrink: 0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 80px; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20%;
+    background:
+      radial-gradient(closest-side, rgba(124,92,255,0.35), transparent 70%) 10% 20% / 45% 60% no-repeat,
+      radial-gradient(closest-side, rgba(255,95,162,0.28), transparent 70%) 85% 10% / 40% 55% no-repeat,
+      radial-gradient(closest-side, rgba(52,216,195,0.22), transparent 70%) 60% 90% / 50% 50% no-repeat;
+    filter: blur(20px); z-index: -1; pointer-events: none;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: -0.02em; }
+  .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lead { font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--muted); max-width: 680px; margin-top: 18px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem; border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); text-decoration: none; }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 25px rgba(124,92,255,0.35); }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .stat strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 2rem; }
+  .stat span { color: var(--muted); font-size: 0.88rem; }
+
+  /* ---------- CARDS ---------- */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; box-shadow: var(--shadow);
+  }
+  .card .icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+  .card ul { padding-left: 18px; }
+  .card li { margin: 4px 0; }
+
+  /* ---------- OVERVIEW ---------- */
+  .overview-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+  .overview-split p { color: var(--muted); margin-bottom: 14px; }
+  .persona { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .persona:last-child { border-bottom: 0; }
+  .persona .emoji { font-size: 1.6rem; }
+  .persona h4 { font-family: "Space Grotesk", sans-serif; }
+  .persona p { color: var(--muted); font-size: 0.93rem; margin: 2px 0 0; }
+  .goal-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .goal-item:last-child { border-bottom: 0; }
+  .goal-item .check { color: var(--accent-3); font-weight: 700; }
+
+  /* ---------- TECH STACK ---------- */
+  .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stack-item {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
+  }
+  .stack-item::after {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--grad);
+  }
+  .stack-item .layer { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .stack-item .tech { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; font-weight: 700; }
+  .stack-item .why { color: var(--muted); font-size: 0.9rem; }
+
+  /* ---------- PLAN ---------- */
+  .progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 22px; box-shadow: var(--shadow); }
+  .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+  .progress-top strong { font-family: "Space Grotesk", sans-serif; font-size: 1.1rem; }
+  .progress-top span { color: var(--muted); font-size: 0.9rem; }
+  .progress-bar { height: 12px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--grad); border-radius: 999px; transition: width .4s ease; }
+  .reset-btn {
+    background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: 0.82rem;
+  }
+  .reset-btn:hover { color: var(--text); }
+
+  .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 24px; }
+  .timeline a {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center;
+    color: var(--text); font-size: 0.8rem; font-weight: 600;
+  }
+  .timeline a:hover { border-color: var(--accent); text-decoration: none; }
+  .timeline .num { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.3rem; color: var(--accent); }
+
+  .phases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .phase {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .phase-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .phase-head h3 { font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+  .phase-num {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--grad); color: #fff; font-size: 0.9rem; font-weight: 700; flex-shrink: 0;
+  }
+  .phase-count { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+  .task {
+    display: flex; gap: 12px; align-items: flex-start; padding: 9px 10px; border-radius: 10px; cursor: pointer;
+    transition: background .15s; font-size: 0.93rem;
+  }
+  .task:hover { background: var(--surface-2); }
+  .task input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+  .task.done span { text-decoration: line-through; color: var(--muted); }
+  .task a { color: var(--accent-3); }
+
+  /* ---------- FILE TREE ---------- */
+  .tree-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 26px; overflow-x: auto; box-shadow: var(--shadow);
+  }
+  .tree { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86rem; line-height: 1.75; white-space: pre; color: var(--text); }
+  .tree .dir { color: var(--accent-3); font-weight: 500; }
+  .tree .note { color: var(--muted); font-style: italic; }
+  .folder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+  .folder-card { border-left: 3px solid var(--accent); }
+  .folder-card:nth-child(2n) { border-left-color: var(--accent-2); }
+  .folder-card:nth-child(3n) { border-left-color: var(--accent-3); }
+  .folder-card code { font-size: 0.85rem; }
+  .folder-card p { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
+
+  /* ---------- DATABASE ---------- */
+  .er-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; overflow-x: auto; box-shadow: var(--shadow); margin-bottom: 24px; }
+  .er { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.84rem; white-space: pre; line-height: 1.6; color: var(--text); }
+  .er .tbl { color: var(--accent-2); font-weight: 500; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 9px 14px; border-radius: 10px;
+    cursor: pointer; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+  }
+  .tab-btn.active { background: var(--grad); color: #fff; border-color: transparent; }
+  .table-panel { display: none; }
+  .table-panel.active { display: block; }
+  .db-table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .db-table-card header { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .db-table-card header h3 { font-size: 1.1rem; }
+  .db-table-card header p { color: var(--muted); font-size: 0.9rem; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
+  th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td code { font-size: 0.82rem; }
+  .key { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 4px; vertical-align: middle; }
+  .key-pk { background: rgba(255,181,71,0.18); color: var(--amber); }
+  .key-fk { background: rgba(52,216,195,0.16); color: var(--accent-3); }
+  .key-uk { background: rgba(255,95,162,0.16); color: var(--accent-2); }
+  .rel-note { margin-top: 18px; color: var(--muted); font-size: 0.92rem; }
+  .rel-note li { margin: 6px 0; }
+  .rel-list { padding-left: 20px; color: var(--muted); }
+
+  details.sql-box { margin-top: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  details.sql-box summary { cursor: pointer; padding: 18px 22px; font-weight: 600; font-family: "Space Grotesk", sans-serif; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.sql-box summary::-webkit-details-marker { display: none; }
+  details.sql-box summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); }
+  details.sql-box[open] summary::after { content: "−"; }
+  .code-block { position: relative; }
+  .code-block pre {
+    background: #0d1024; color: #d6dcff; padding: 22px; margin: 0 16px 16px; border-radius: 12px;
+    overflow-x: auto; font-size: 0.84rem; line-height: 1.6;
+  }
+  .copy-btn {
+    position: absolute; top: 6px; right: 26px; background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+  }
+  .copy-btn:hover { border-color: var(--accent); }
+
+  /* ---------- ACTIVITIES ---------- */
+  .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .activity {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .activity .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .activity .emoji { font-size: 1.6rem; }
+  .freq {
+    font-size: 0.74rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: var(--surface-2); color: var(--accent-3); white-space: nowrap;
+  }
+  .activity h3 { font-size: 1.02rem; }
+  .activity p { color: var(--muted); font-size: 0.9rem; }
+  .activity .owner { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+  .activity .owner strong { color: var(--text); }
+
+  .git-flow {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 22px;
+  }
+  .git-node {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 18px;
+    font-family: "JetBrains Mono", monospace; font-size: 0.88rem; box-shadow: var(--shadow);
+  }
+  .git-node.main { border-color: var(--accent-2); }
+  .git-node.dev { border-color: var(--accent); }
+  .git-node.feature { border-color: var(--accent-3); }
+  .git-arrow { color: var(--muted); font-size: 1.2rem; }
+  .steps { counter-reset: step; list-style: none; display: grid; gap: 10px; }
+  .steps li {
+    counter-increment: step; display: flex; gap: 14px; align-items: flex-start; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; color: var(--muted);
+  }
+  .steps li::before {
+    content: counter(step); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--grad); color: #fff; font-weight: 700; font-size: 0.85rem;
+  }
+  .steps li code { color: var(--text); }
+
+  /* ---------- SETUP ---------- */
+  .setup-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+  .terminal {
+    background: #0d1024; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .terminal-bar { display: flex; gap: 7px; padding: 12px 16px; background: #171b36; align-items: center; position: relative; }
+  .terminal-bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .terminal-bar i:nth-child(1) { background: #ff5f57; }
+  .terminal-bar i:nth-child(2) { background: #febc2e; }
+  .terminal-bar i:nth-child(3) { background: #28c840; }
+  .terminal-bar span { position: absolute; left: 50%; transform: translateX(-50%); color: #9aa3c7; font-size: 0.8rem; }
+  .terminal pre { padding: 22px; color: #d6dcff; font-size: 0.86rem; line-height: 1.75; overflow-x: auto; }
+  .terminal .c { color: #6b7399; }
+  .terminal .p { color: #34d8c3; }
+  .terminal .s { color: #ffb547; }
+  .setup-note { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: rgba(255,181,71,0.1); border: 1px solid rgba(255,181,71,0.3); color: var(--text); font-size: 0.92rem; }
+  .env-card pre { background: var(--surface-2); padding: 16px; border-radius: 12px; font-size: 0.84rem; overflow-x: auto; margin-top: 12px; color: var(--text); }
+
+  /* ---------- CONTRIBUTE ---------- */
+  .contrib { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .contrib .card { text-align: center; }
+  .contrib .card .icon { font-size: 2rem; }
+  .contrib .card h3 { font-size: 1rem; }
+  .contrib .card p { font-size: 0.88rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--border); padding: 40px 0; text-align: center; color: var(--muted); font-size: 0.92rem; }
+  footer .brand { font-size: 1.2rem; margin-bottom: 8px; display: inline-block; }
+  footer p + p { margin-top: 6px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    .grid-3, .stack-grid, .activity-grid, .folder-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline { grid-template-columns: repeat(4, 1fr); }
+    .contrib { grid-template-columns: repeat(3, 1fr); }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .overview-split, .setup-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 52px 0; }
+    .grid-3, .grid-2, .stack-grid, .activity-grid, .folder-grid, .phases { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(4, 1fr); }
+    .contrib { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .tree-wrap, .er-wrap { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">TechFest <span>Web</span></a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#stack">Stack</a>
+      <a href="#plan">Plan</a>
+      <a href="#structure">Structure</a>
+      <a href="#database">Database</a>
+      <a href="#activities">Activities</a>
+      <a href="#setup">Setup</a>
+      <a href="#contribute">Contribute</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌓</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="container">
+    <div class="hero-badges">
+      <span class="pill"><span class="dot"></span> In progress</span>
+      <span class="pill">🧑‍💻 Team project</span>
+      <span class="pill">📅 7 phases</span>
+      <span class="pill">🎓 Educational use</span>
+    </div>
+    <h1>College <span class="grad">TechFest</span><br>Website</h1>
+    <p class="lead">The official online home for our annual tech fest. Students browse events, register solo or with a team, and follow schedules. Organizers manage everything from one admin panel.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#plan">🗺️ View the plan</a>
+      <a class="btn btn-ghost" href="#database">🗄️ Database schema</a>
+      <a class="btn btn-ghost" href="#setup">⚙️ Set it up</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>7</strong><span>Project phases</span></div>
+      <div class="stat"><strong>5</strong><span>Database tables</span></div>
+      <div class="stat"><strong>4</strong><span>Backend route groups</span></div>
+      <div class="stat"><strong>9</strong><span>Recurring team activities</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">01 · Overview</span>
+      <h2>What we are building</h2>
+      <p>A responsive, modular website that makes the tech fest easy to discover, join, and run.</p>
+    </div>
+    <div class="overview-split">
+      <div class="card">
+        <p>The TechFest website is the central online platform for the college's annual technical festival. It lets students browse events, register for competitions and workshops, view schedules, and form teams.</p>
+        <p>Organizers use an admin panel to publish events, manage registrations, and export participant lists. The site must work well on phones, tablets, and laptops.</p>
+      </div>
+      <div class="card">
+        <div class="persona">
+          <span class="emoji">👩‍🎓</span>
+          <div><h4>Students</h4><p>Browse events, register for competitions and workshops, and form teams.</p></div>
+        </div>
+        <div class="persona">
+          <span class="emoji">🧑‍💼</span>
+          <div><h4>Organizers</h4><p>Publish events, manage registrations, and export participant lists.</p></div>
+        </div>
+        <div class="persona">
+          <span class="emoji">👀</span>
+          <div><h4>Visitors</h4><p>Check schedules, venues, rules, and prizes without logging in.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:56px">
+      <span class="eyebrow">Goals</span>
+      <h2>Project goals</h2>
+    </div>
+    <div class="card">
+      <div class="goal-item"><span class="check">✓</span><span>Provide a clean, responsive website for students and visitors</span></div>
+      <div class="goal-item"><span class="check">✓</span><span>Allow online event registration with full team support</span></div>
+      <div class="goal-item"><span class="check">✓</span><span>Publish event schedules, venues, rules, and prizes</span></div>
+      <div class="goal-item"><span class="check">✓</span><span>Give organizers an admin dashboard to manage events and participants</span></div>
+      <div class="goal-item"><span class="check">✓</span><span>Keep the codebase modular so the team can work in parallel</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH STACK ============ -->
+<section id="stack" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">02 · Tech Stack</span>
+      <h2>Tools we use</h2>
+      <p>Choices marked "or" are options the team will finalize in Phase 1.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-item"><span class="layer">Frontend</span><span class="tech">HTML · CSS · JS</span><span class="why">Plain JS or React, as decided by the team</span></div>
+      <div class="stack-item"><span class="layer">Backend</span><span class="tech">Node.js + Express</span><span class="why">Or Python with Flask / Django. Fast to build REST APIs.</span></div>
+      <div class="stack-item"><span class="layer">Database</span><span class="tech">MySQL</span><span class="why">Or MongoDB. Relational data fits events and registrations.</span></div>
+      <div class="stack-item"><span class="layer">Auth</span><span class="tech">JWT</span><span class="why">Login for students and admins. Stateless and simple.</span></div>
+      <div class="stack-item"><span class="layer">Version control</span><span class="tech">Git + GitHub</span><span class="why">Branches, pull requests, reviews, and history.</span></div>
+      <div class="stack-item"><span class="layer">Hosting</span><span class="tech">Render / Vercel</span><span class="why">Or the college server. To be decided.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT PLAN ============ -->
+<section id="plan">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">03 · Project Plan</span>
+      <h2>Seven phases, one goal</h2>
+      <p>Tick tasks as you finish them. Your progress is saved in this browser.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <strong id="progressText">0 of 0 tasks done</strong>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span id="progressPct">0%</span>
+          <button class="reset-btn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="timeline">
+      <a href="#phase-1"><span class="num">1</span>Plan</a>
+      <a href="#phase-2"><span class="num">2</span>Design</a>
+      <a href="#phase-3"><span class="num">3</span>Backend</a>
+      <a href="#phase-4"><span class="num">4</span>Frontend</a>
+      <a href="#phase-5"><span class="num">5</span>Features</a>
+      <a href="#phase-6"><span class="num">6</span>Testing</a>
+      <a href="#phase-7"><span class="num">7</span>Deploy</a>
+    </div>
+
+    <div class="phases">
+      <div class="phase" id="phase-1">
+        <div class="phase-head"><h3><span class="phase-num">1</span>Planning &amp; Setup</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p1-1"><span>Finalize tech stack and team roles</span></label>
+        <label class="task"><input type="checkbox" data-task="p1-2"><span>Create GitHub repo and branch strategy (<code>main</code>, <code>dev</code>, feature branches)</span></label>
+        <label class="task"><input type="checkbox" data-task="p1-3"><span>Define coding standards and folder conventions</span></label>
+        <label class="task"><input type="checkbox" data-task="p1-4"><span>Set up development environment for all members</span></label>
+        <label class="task"><input type="checkbox" data-task="p1-5"><span>Prepare wireframes for main pages</span></label>
+      </div>
+
+      <div class="phase" id="phase-2">
+        <div class="phase-head"><h3><span class="phase-num">2</span>Design</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p2-1"><span>Homepage layout (banner, featured events, countdown)</span></label>
+        <label class="task"><input type="checkbox" data-task="p2-2"><span>Event listing and event detail pages</span></label>
+        <label class="task"><input type="checkbox" data-task="p2-3"><span>Registration form and confirmation page</span></label>
+        <label class="task"><input type="checkbox" data-task="p2-4"><span>Admin dashboard screens</span></label>
+        <label class="task"><input type="checkbox" data-task="p2-5"><span>Responsive layouts for mobile and tablet</span></label>
+      </div>
+
+      <div class="phase" id="phase-3">
+        <div class="phase-head"><h3><span class="phase-num">3</span>Database &amp; Backend</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p3-1"><span>Create database schema</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-2"><span>Set up database connection and environment config</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-3"><span>Build user registration and login APIs</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-4"><span>Build event CRUD APIs (create, read, update, delete)</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-5"><span>Build registration APIs (individual and team)</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-6"><span>Build admin APIs for events and participants</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-7"><span>Add input validation and error handling</span></label>
+        <label class="task"><input type="checkbox" data-task="p3-8"><span>Write API documentation</span></label>
+      </div>
+
+      <div class="phase" id="phase-4">
+        <div class="phase-head"><h3><span class="phase-num">4</span>Frontend Development</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p4-1"><span>Navigation bar and footer</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-2"><span>Homepage</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-3"><span>Events page with filters (category, date)</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-4"><span>Event detail page</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-5"><span>Login and signup pages</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-6"><span>Registration form with team member fields</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-7"><span>User dashboard (my registrations)</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-8"><span>Admin dashboard (manage events, view participants)</span></label>
+        <label class="task"><input type="checkbox" data-task="p4-9"><span>Connect frontend to backend APIs</span></label>
+      </div>
+
+      <div class="phase" id="phase-5">
+        <div class="phase-head"><h3><span class="phase-num">5</span>Features &amp; Enhancements</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p5-1"><span>Event countdown timer</span></label>
+        <label class="task"><input type="checkbox" data-task="p5-2"><span>Email confirmation on registration</span></label>
+        <label class="task"><input type="checkbox" data-task="p5-3"><span>Search for events</span></label>
+        <label class="task"><input type="checkbox" data-task="p5-4"><span>Downloadable participant lists (CSV) for admins</span></label>
+        <label class="task"><input type="checkbox" data-task="p5-5"><span>Image upload for event posters</span></label>
+      </div>
+
+      <div class="phase" id="phase-6">
+        <div class="phase-head"><h3><span class="phase-num">6</span>Testing</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p6-1"><span>Unit tests for backend logic</span></label>
+        <label class="task"><input type="checkbox" data-task="p6-2"><span>API testing (Postman or similar)</span></label>
+        <label class="task"><input type="checkbox" data-task="p6-3"><span>Cross-browser and mobile testing</span></label>
+        <label class="task"><input type="checkbox" data-task="p6-4"><span>Bug tracking and fixes</span></label>
+        <label class="task"><input type="checkbox" data-task="p6-5"><span>User acceptance testing with a few students</span></label>
+      </div>
+
+      <div class="phase" id="phase-7">
+        <div class="phase-head"><h3><span class="phase-num">7</span>Deployment &amp; Handover</h3><span class="phase-count"></span></div>
+        <label class="task"><input type="checkbox" data-task="p7-1"><span>Production environment variables</span></label>
+        <label class="task"><input type="checkbox" data-task="p7-2"><span>Deploy backend and database</span></label>
+        <label class="task"><input type="checkbox" data-task="p7-3"><span>Deploy frontend</span></label>
+        <label class="task"><input type="checkbox" data-task="p7-4"><span>Configure custom domain (if available)</span></label>
+        <label class="task"><input type="checkbox" data-task="p7-5"><span>Final documentation and user guide</span></label>
+        <label class="task"><input type="checkbox" data-task="p7-6"><span>Hand over to the college tech committee</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FILE STRUCTURE ============ -->
+<section id="structure">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">04 · File Structure</span>
+      <h2>How the repo is organized</h2>
+      <p>Frontend, backend, and database live in separate folders so the team can work in parallel.</p>
+    </div>
+
+    <div class="tree-wrap">
+<pre class="tree"><span class="dir">college-techfest-website/</span>
+├── README.md
+├── .gitignore
+├── .env.example
+├── package.json
+│
+├── <span class="dir">docs/</span>                     <span class="note"># wireframes, API docs, meeting notes</span>
+│   ├── wireframes/
+│   ├── api-docs.md
+│   └── meeting-notes.md
+│
+├── <span class="dir">database/</span>                 <span class="note"># SQL schema, seed data, migrations</span>
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── migrations/
+│
+├── <span class="dir">backend/</span>                  <span class="note"># server, APIs, business logic</span>
+│   ├── server.js
+│   ├── config/         db.js
+│   ├── routes/         authRoutes.js · eventRoutes.js · registrationRoutes.js · adminRoutes.js
+│   ├── controllers/    authController.js · eventController.js · registrationController.js · adminController.js
+│   ├── models/         User.js · Event.js · Registration.js · Team.js
+│   ├── middleware/     authMiddleware.js · roleMiddleware.js · errorHandler.js
+│   ├── utils/          emailService.js
+│   └── tests/
+│
+├── <span class="dir">frontend/</span>                 <span class="note"># everything users see</span>
+│   ├── index.html
+│   ├── css/            global.css · home.css · admin.css
+│   ├── js/             api.js · auth.js · events.js · registration.js · admin.js
+│   ├── pages/          events.html · event-detail.html · register.html · login.html
+│   │                   signup.html · dashboard.html · admin.html
+│   └── assets/         images/ · icons/
+│
+└── <span class="dir">uploads/</span>                  <span class="note"># event posters, not committed to Git</span>
+    └── event-posters/</pre>
+    </div>
+
+    <div class="folder-grid">
+      <div class="card folder-card"><h3>🖥️ <code>backend/</code></h3><p>Routes, controllers, models, and middleware. Business logic lives here.</p></div>
+      <div class="card folder-card"><h3>🎨 <code>frontend/</code></h3><p>Pages, styles, and client scripts that students and admins see.</p></div>
+      <div class="card folder-card"><h3>🗄️ <code>database/</code></h3><p>Schema, seed data, and migration files. Never edit the schema by hand.</p></div>
+      <div class="card folder-card"><h3>📝 <code>docs/</code></h3><p>Wireframes, API documentation, and meeting notes.</p></div>
+      <div class="card folder-card"><h3>🖼️ <code>uploads/</code></h3><p>Event posters uploaded by admins. Git-ignored.</p></div>
+      <div class="card folder-card"><h3>🧪 <code>tests/</code></h3><p>Backend unit tests, added during Phase 6.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATABASE ============ -->
+<section id="database">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">05 · Database Schema</span>
+      <h2>Five tables, clear relationships</h2>
+      <p>Each table is a MySQL table. Use the tabs below to see the columns for each one.</p>
+    </div>
+
+    <div class="er-wrap">
+<pre class="er"><span class="tbl">USERS</span> ──< <span class="tbl">REGISTRATIONS</span> >── <span class="tbl">EVENTS</span>
+  │                  │                  │
+  │                  └──> <span class="tbl">TEAMS</span> ───────┘
+  │                         │
+  └──< <span class="tbl">TEAM_MEMBERS</span> >──┘
+  │
+  └──< <span class="tbl">EVENTS</span>  (created_by: admin)
+
+  users 1 ── N registrations   events 1 ── N registrations
+  events 1 ── N teams          teams  1 ── N team_members
+  users 1 ── N team_members    admin  1 ── N events</pre>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="users">👤 users</button>
+      <button class="tab-btn" data-tab="events">🎪 events</button>
+      <button class="tab-btn" data-tab="teams">👥 teams</button>
+      <button class="tab-btn" data-tab="team_members">🧩 team_members</button>
+      <button class="tab-btn" data-tab="registrations">🎟️ registrations</button>
+    </div>
+
+    <!-- users -->
+    <div class="table-panel active" id="panel-users">
+      <div class="db-table-card">
+        <header><div><h3>users</h3><p>Students and admins who log in</p></div></header>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>INT</td><td><span class="key key-pk">PK</span> AUTO_INCREMENT</td><td>Unique user ID</td></tr>
+            <tr><td><code>name</code></td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Full name</td></tr>
+            <tr><td><code>email</code></td><td>VARCHAR(150)</td><td><span class="key key-uk">UNIQUE</span> NOT NULL</td><td>Login email</td></tr>
+            <tr><td><code>password_hash</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>Hashed password</td></tr>
+            <tr><td><code>phone</code></td><td>VARCHAR(15)</td><td>—</td><td>Contact number</td></tr>
+            <tr><td><code>college</code></td><td>VARCHAR(150)</td><td>—</td><td>College or department</td></tr>
+            <tr><td><code>role</code></td><td>ENUM('student','admin')</td><td>DEFAULT 'student'</td><td>User role</td></tr>
+            <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Account creation time</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- events -->
+    <div class="table-panel" id="panel-events">
+      <div class="db-table-card">
+        <header><div><h3>events</h3><p>Competitions, workshops, and talks</p></div></header>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>INT</td><td><span class="key key-pk">PK</span> AUTO_INCREMENT</td><td>Unique event ID</td></tr>
+            <tr><td><code>title</code></td><td>VARCHAR(150)</td><td>NOT NULL</td><td>Event name</td></tr>
+            <tr><td><code>category</code></td><td>VARCHAR(50)</td><td>—</td><td>e.g., Coding, Robotics, Workshop</td></tr>
+            <tr><td><code>description</code></td><td>TEXT</td><td>—</td><td>Full event details</td></tr>
+            <tr><td><code>rules</code></td><td>TEXT</td><td>—</td><td>Event rules</td></tr>
+            <tr><td><code>prize_pool</code></td><td>VARCHAR(100)</td><td>—</td><td>Prize information</td></tr>
+            <tr><td><code>venue</code></td><td>VARCHAR(150)</td><td>—</td><td>Location</td></tr>
+            <tr><td><code>event_date</code></td><td>DATE</td><td>NOT NULL</td><td>Date of the event</td></tr>
+            <tr><td><code>start_time</code></td><td>TIME</td><td>—</td><td>Start time</td></tr>
+            <tr><td><code>end_time</code></td><td>TIME</td><td>—</td><td>End time</td></tr>
+            <tr><td><code>team_size_min</code></td><td>INT</td><td>DEFAULT 1</td><td>Minimum team members</td></tr>
+            <tr><td><code>team_size_max</code></td><td>INT</td><td>DEFAULT 1</td><td>Maximum team members</td></tr>
+            <tr><td><code>registration_fee</code></td><td>DECIMAL(8,2)</td><td>DEFAULT 0.00</td><td>Fee in INR</td></tr>
+            <tr><td><code>poster_url</code></td><td>VARCHAR(255)</td><td>—</td><td>Path to uploaded poster</td></tr>
+            <tr><td><code>is_active</code></td><td>BOOLEAN</td><td>DEFAULT TRUE</td><td>Show or hide event</td></tr>
+            <tr><td><code>created_by</code></td><td>INT</td><td><span class="key key-fk">FK</span> → users.id</td><td>Admin who created it</td></tr>
+            <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Creation time</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- teams -->
+    <div class="table-panel" id="panel-teams">
+      <div class="db-table-card">
+        <header><div><h3>teams</h3><p>Teams formed for team-based events</p></div></header>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>INT</td><td><span class="key key-pk">PK</span> AUTO_INCREMENT</td><td>Unique team ID</td></tr>
+            <tr><td><code>event_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → events.id, NOT NULL</td><td>Event the team is for</td></tr>
+            <tr><td><code>team_name</code></td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Team name</td></tr>
+            <tr><td><code>leader_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → users.id, NOT NULL</td><td>Team leader</td></tr>
+            <tr><td><code>created_at</code></td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Creation time</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- team_members -->
+    <div class="table-panel" id="panel-team_members">
+      <div class="db-table-card">
+        <header><div><h3>team_members</h3><p>Who belongs to each team</p></div></header>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>INT</td><td><span class="key key-pk">PK</span> AUTO_INCREMENT</td><td>Row ID</td></tr>
+            <tr><td><code>team_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → teams.id, NOT NULL</td><td>Parent team</td></tr>
+            <tr><td><code>user_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → users.id, NOT NULL</td><td>Member</td></tr>
+            <tr><td><code>joined_at</code></td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Join time</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- registrations -->
+    <div class="table-panel" id="panel-registrations">
+      <div class="db-table-card">
+        <header><div><h3>registrations</h3><p>A user's registration for an event</p></div></header>
+        <div class="table-scroll"><table>
+          <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>INT</td><td><span class="key key-pk">PK</span> AUTO_INCREMENT</td><td>Registration ID</td></tr>
+            <tr><td><code>user_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → users.id, NOT NULL</td><td>Registered user</td></tr>
+            <tr><td><code>event_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → events.id, NOT NULL</td><td>Event registered for</td></tr>
+            <tr><td><code>team_id</code></td><td>INT</td><td><span class="key key-fk">FK</span> → teams.id, NULL</td><td>Team, if team event</td></tr>
+            <tr><td><code>payment_status</code></td><td>ENUM('pending','paid','free')</td><td>DEFAULT 'free'</td><td>Payment state</td></tr>
+            <tr><td><code>status</code></td><td>ENUM('confirmed','cancelled')</td><td>DEFAULT 'confirmed'</td><td>Registration state</td></tr>
+            <tr><td><code>registered_at</code></td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Registration time</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <p class="rel-note">🔒 A unique key on <code>(user_id, event_id)</code> prevents duplicate registrations.</p>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h3 style="margin-bottom:10px">Relationships</h3>
+      <ul class="rel-list rel-note">
+        <li>One <strong>user</strong> can have many <strong>registrations</strong>; one <strong>event</strong> can have many <strong>registrations</strong>.</li>
+        <li>One <strong>event</strong> can have many <strong>teams</strong>; one <strong>team</strong> belongs to one event.</li>
+        <li>One <strong>team</strong> has many <strong>team_members</strong>; each member is a <strong>user</strong>.</li>
+        <li>An <strong>admin</strong> user creates many <strong>events</strong> via <code>created_by</code>.</li>
+      </ul>
+    </div>
+
+    <details class="sql-box">
+      <summary>View full SQL — <code>database/schema.sql</code></summary>
+      <div class="code-block">
+        <button class="copy-btn" data-copy="sql-code">Copy</button>
+<pre id="sql-code">CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  phone VARCHAR(15),
+  college VARCHAR(150),
+  role ENUM('student','admin') DEFAULT 'student',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE events (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  category VARCHAR(50),
+  description TEXT,
+  rules TEXT,
+  prize_pool VARCHAR(100),
+  venue VARCHAR(150),
+  event_date DATE NOT NULL,
+  start_time TIME,
+  end_time TIME,
+  team_size_min INT DEFAULT 1,
+  team_size_max INT DEFAULT 1,
+  registration_fee DECIMAL(8,2) DEFAULT 0.00,
+  poster_url VARCHAR(255),
+  is_active BOOLEAN DEFAULT TRUE,
+  created_by INT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (created_by) REFERENCES users(id)
+);
+
+CREATE TABLE teams (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  event_id INT NOT NULL,
+  team_name VARCHAR(100) NOT NULL,
+  leader_id INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (event_id) REFERENCES events(id),
+  FOREIGN KEY (leader_id) REFERENCES users(id)
+);
+
+CREATE TABLE team_members (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  team_id INT NOT NULL,
+  user_id INT NOT NULL,
+  joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (team_id) REFERENCES teams(id),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE TABLE registrations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  event_id INT NOT NULL,
+  team_id INT NULL,
+  payment_status ENUM('pending','paid','free') DEFAULT 'free',
+  status ENUM('confirmed','cancelled') DEFAULT 'confirmed',
+  registered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_user_event (user_id, event_id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  FOREIGN KEY (event_id) REFERENCES events(id),
+  FOREIGN KEY (team_id) REFERENCES teams(id)
+);</pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ TEAM ACTIVITIES ============ -->
+<section id="activities">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">06 · Team Activities</span>
+      <h2>How we work together</h2>
+      <p>Recurring routines that keep the project on track. Each one has an owner.</p>
+    </div>
+
+    <div class="activity-grid">
+      <div class="activity"><div class="top"><span class="emoji">🗣️</span><span class="freq">Twice a week</span></div><h3>Team standup / sync</h3><p>Share progress and blockers.</p><div class="owner">Owner: <strong>Project lead</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">🏃</span><span class="freq">Each phase</span></div><h3>Sprint planning</h3><p>Assign tasks from the plan.</p><div class="owner">Owner: <strong>All members</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">👀</span><span class="freq">Every PR</span></div><h3>Code review</h3><p>No direct pushes to <code>main</code>.</p><div class="owner">Owner: <strong>Two reviewers</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">🖌️</span><span class="freq">End of Phase 2</span></div><h3>Design review</h3><p>Approve wireframes before coding starts.</p><div class="owner">Owner: <strong>Designer + team</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">📖</span><span class="freq">After API change</span></div><h3>API docs update</h3><p>Keep <code>docs/api-docs.md</code> current.</p><div class="owner">Owner: <strong>Backend team</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">🐞</span><span class="freq">Weekly</span></div><h3>Bug triage</h3><p>Label issues in GitHub.</p><div class="owner">Owner: <strong>QA member</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">🛢️</span><span class="freq">As needed</span></div><h3>Database changes</h3><p>Add a migration. Never edit the schema directly.</p><div class="owner">Owner: <strong>Backend team</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">📝</span><span class="freq">After meetings</span></div><h3>Meeting notes</h3><p>Save in <code>docs/meeting-notes.md</code>.</p><div class="owner">Owner: <strong>Rotating member</strong></div></div>
+      <div class="activity"><div class="top"><span class="emoji">🎤</span><span class="freq">Phase 4 &amp; 7</span></div><h3>Demo to committee</h3><p>Collect feedback from the tech committee.</p><div class="owner">Owner: <strong>Project lead</strong></div></div>
+    </div>
+
+    <div class="section-head" style="margin-top:64px;margin-bottom:8px">
+      <span class="eyebrow">Git Workflow</span>
+      <h2>Branch strategy</h2>
+    </div>
+    <div class="git-flow">
+      <div class="git-node main">🔒 main</div>
+      <span class="git-arrow">←</span>
+      <div class="git-node dev">🔀 dev</div>
+      <span class="git-arrow">←</span>
+      <div class="git-node feature">🛠️ feature/&lt;task-name&gt;</div>
+    </div>
+    <ol class="steps">
+      <li><div>Branch from <code>dev</code>: <code>git checkout -b feature/&lt;task-name&gt;</code></div></li>
+      <li><div>Commit small, clear changes.</div></li>
+      <li><div>Open a pull request into <code>dev</code>.</div></li>
+      <li><div>Get one approval, then merge.</div></li>
+      <li><div>Merge <code>dev</code> into <code>main</code> only at the end of each phase.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">07 · Setup &amp; Installation</span>
+      <h2>Get it running locally</h2>
+      <p>Follow these steps once on your machine.</p>
+    </div>
+    <div class="setup-grid">
+      <div class="terminal">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>setup.sh</span></div>
+        <div class="code-block" style="position:relative">
+          <button class="copy-btn" data-copy="setup-code" style="top:10px;right:10px">Copy</button>
+<pre id="setup-code"><span class="c"># 1. Clone the repository</span>
+<span class="p">git clone</span> https://github.com/&lt;your-username&gt;/college-techfest-website.git
+<span class="p">cd</span> college-techfest-website
+
+<span class="c"># 2. Install dependencies</span>
+<span class="p">npm</span> install
+
+<span class="c"># 3. Create your environment file</span>
+<span class="p">cp</span> .env.example .env
+
+<span class="c"># 4. Create the database and load data</span>
+<span class="p">mysql</span> -u root -p &lt; database/schema.sql
+<span class="p">mysql</span> -u root -p &lt; database/seed.sql
+
+<span class="c"># 5. Start the server</span>
+<span class="p">npm</span> start</pre>
+        </div>
+      </div>
+      <div class="card env-card">
+        <h3>⚠️ Before you run it</h3>
+        <p style="color:var(--muted);margin-top:8px">Open <code>.env</code> and fill in your database credentials and JWT secret.</p>
+        <pre>DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=techfest
+JWT_SECRET=your_long_random_secret
+PORT=5000</pre>
+        <div class="setup-note">Never commit your real <code>.env</code> file. It is listed in <code>.gitignore</code>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTRIBUTE ============ -->
+<section id="contribute">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">08 · Contributing</span>
+      <h2>How to pitch in</h2>
+      <p>We'd love your help. Follow these five steps.</p>
+    </div>
+    <div class="contrib">
+      <div class="card"><div class="icon">🎯</div><h3>Pick a task</h3><p>From the project plan above.</p></div>
+      <div class="card"><div class="icon">🌿</div><h3>Branch</h3><p>Use the Git workflow.</p></div>
+      <div class="card"><div class="icon">📂</div><h3>Follow structure</h3><p>Keep folders as shown.</p></div>
+      <div class="card"><div class="icon">📬</div><h3>Open a PR</h3><p>Short, clear description.</p></div>
+      <div class="card"><div class="icon">👀</div><h3>Get a review</h3><p>Tag a reviewer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LICENSE & FOOTER ============ -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="card" style="text-align:center">
+      <h3>📜 License</h3>
+      <p style="margin-top:8px">Educational use by the college tech committee. Add a license file before sharing publicly.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="brand">TechFest <span>Web</span></span>
+    <p>Built with ❤️ by the TechFest team</p>
+    <p>⭐ Star the repo if it helped you.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // ---------- Theme toggle (safe if storage is blocked) ----------
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  try {
+    var savedTheme = localStorage.getItem('techfest-theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  } catch (e) {}
+  themeBtn.addEventListener('click', function () {
+    var isDark = root.getAttribute('data-theme')
+      ? root.getAttribute('data-theme') === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('techfest-theme', next); } catch (e) {}
+  });
+
+  // ---------- Task progress (saved per browser) ----------
+  var KEY = 'techfest-progress';
+  var checkboxes = Array.prototype.slice.call(document.querySelectorAll('input[data-task]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+
+  function render() {
+    var done = 0;
+    checkboxes.forEach(function (cb) {
+      cb.checked = !!saved[cb.dataset.task];
+      cb.closest('.task').classList.toggle('done', cb.checked);
+      if (cb.checked) done++;
+    });
+    var total = checkboxes.length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressText').textContent = done + ' of ' + total + ' tasks done';
+
+    document.querySelectorAll('.phase').forEach(function (phase) {
+      var boxes = phase.querySelectorAll('input[data-task]');
+      var c = 0;
+      boxes.forEach(function (b) { if (b.checked) c++; });
+      phase.querySelector('.phase-count').textContent = c + '/' + boxes.length;
+    });
+  }
+
+  checkboxes.forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      saved[cb.dataset.task] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!confirm('Reset all task progress?')) return;
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  });
+
+  render();
+
+  // ---------- Database tabs ----------
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.table-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ---------- Copy buttons ----------
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.dataset.copy);
+      var text = target ? target.innerText : '';
+      var done = function () {
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
